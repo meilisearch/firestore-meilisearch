@@ -9,15 +9,15 @@ Note that this extension only listens for changes to _documents_ in a specific c
 Before installing this extension, you'll need to:
 
 - [Set up Cloud Firestore in your Firebase project](https://firebase.google.com/docs/firestore/quickstart)
-- Run a Meilisearch instance. [Learn more about Meilisearch cloud](https://www.meilisearch.com/pricing). Alternatively there are many other easy ways [to download and run a Meilisearch instance](https://docs.meilisearch.com/learn/getting_started/installation.html#download-and-launch)
+- Run a Meilisearch instance. [Get started with Meilisearch Cloud](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=github&utm_medium=firestore-meilisearch&utm_content=get-started), or follow the [local installation guide](https://www.meilisearch.com/docs/resources/self_hosting/getting_started/install_locally?utm_campaign=oss&utm_source=github&utm_medium=firestore-meilisearch&utm_content=get-started) to self-host.
 
 #### Data import format
 
-Documents indexed in Meilisearch must have an [unique id](https://docs.meilisearch.com/learn/core_concepts/documents.html#primary-field). Meilisearch uses Firestore's default field: `Document ID` for this purpose, and renames it to`_firestore_id`.
+Documents indexed in Meilisearch must have an [unique id](https://www.meilisearch.com/docs/capabilities/indexing/overview). Meilisearch uses Firestore's default field: `Document ID` for this purpose, and renames it to`_firestore_id`.
 
 **Important:** If your documents contain a field called `_firestore_id`, it will be ignored.
 
-If you are using `GeoPoint`, the field should be named `_geo` to be recognized by Meilisearch for [geosearch](https://docs.meilisearch.com/reference/features/geosearch.html#geosearch).
+If you are using `GeoPoint`, the field should be named `_geo` to be recognized by Meilisearch for [geosearch](https://www.meilisearch.com/docs/capabilities/geo_search/getting_started).
 
 #### Backfill your Meilisearch data
 
