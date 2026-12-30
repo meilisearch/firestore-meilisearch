@@ -1,6 +1,6 @@
 'use strict';
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.importData = exports.infoGeoPoint = exports.deleteDocument = exports.updateDocument = exports.addDocument = exports.complete = exports.error = exports.start = exports.init = void 0;
+exports.importData = exports.importProgress = exports.infoGeoPoint = exports.deleteDocument = exports.updateDocument = exports.addDocument = exports.complete = exports.error = exports.start = exports.init = void 0;
 /*
  * Copyright 2022 Meilisearch
  *
@@ -85,7 +85,16 @@ function infoGeoPoint(hasGeoField) {
 }
 exports.infoGeoPoint = infoGeoPoint;
 /**
- * Importation data logger.
+ * Log progress after a nonempty batch.
+ * @param {number} total
+ * @param {number} batches
+ */
+function importProgress(total, batches) {
+    firebase_functions_1.logger.info(`Processed ${batches} batches and submitted ${total} documents to Meilisearch.`);
+}
+exports.importProgress = importProgress;
+/**
+ * Log the final import totals.
  * @param {number} total
  * @param {number} batches
  */

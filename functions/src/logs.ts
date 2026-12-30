@@ -94,7 +94,18 @@ export function infoGeoPoint(hasGeoField: boolean) {
 }
 
 /**
- * Importation data logger.
+ * Log progress after a nonempty batch.
+ * @param {number} total
+ * @param {number} batches
+ */
+export function importProgress(total: number, batches: number) {
+  logger.info(
+    `Processed ${batches} batches and submitted ${total} documents to Meilisearch.`
+  )
+}
+
+/**
+ * Log the final import totals.
  * @param {number} total
  * @param {number} batches
  */

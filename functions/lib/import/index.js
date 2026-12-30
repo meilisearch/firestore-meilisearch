@@ -39,6 +39,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.retrieveCollectionFromFirestore = void 0;
 const firebase_admin_1 = __importStar(require("firebase-admin"));
 const config_1 = require("./config");
 const logs = __importStar(require("../logs"));
@@ -72,7 +73,6 @@ async function retrieveCollectionFromFirestore(database, config, index) {
     let lastDocument = null;
     let lastBatchSize = batch;
     while (lastBatchSize === batch) {
-        batches++;
         if (config.queryCollectionGroup) {
             query = database.collectionGroup(config.sourceCollectionPath).limit(batch);
         }
@@ -86,15 +86,16 @@ async function retrieveCollectionFromFirestore(database, config, index) {
         const docs = snapshot.docs;
         if (docs.length === 0)
             break;
+        batches++;
         total += await sendDocumentsToMeilisearch(docs, index, ((_a = config.meilisearch) === null || _a === void 0 ? void 0 : _a.fieldsToIndex) || '');
-        if (docs.length) {
-            lastDocument = docs[docs.length - 1];
-        }
+        logs.importProgress(total, batches);
+        lastDocument = docs[docs.length - 1];
         lastBatchSize = docs.length;
     }
     logs.importData(total, batches);
     return total;
 }
+exports.retrieveCollectionFromFirestore = retrieveCollectionFromFirestore;
 /**
  * Adapts documents and indexes them in Meilisearch.
  * @param {Change<DocumentSnapshot>} docs
@@ -114,4 +115,6 @@ async function sendDocumentsToMeilisearch(docs, index, fieldsToIndex) {
     }
     return document.length;
 }
-void run();
+if (require.main === module) {
+    void run();
+}
