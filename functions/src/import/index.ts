@@ -48,7 +48,7 @@ const run = async () => {
  * @param {CLIConfig} config
  * @param {Index} index
  */
-async function retrieveCollectionFromFirestore(
+export async function retrieveCollectionFromFirestore(
   database: FirebaseFirestore.Firestore,
   config: CLIConfig,
   index: Index
@@ -62,8 +62,6 @@ async function retrieveCollectionFromFirestore(
   let lastBatchSize: number = batch
 
   while (lastBatchSize === batch) {
-    batches++
-
     if (config.queryCollectionGroup) {
       query = database.collectionGroup(config.sourceCollectionPath).limit(batch)
     } else {
@@ -78,15 +76,15 @@ async function retrieveCollectionFromFirestore(
     const docs = snapshot.docs
 
     if (docs.length === 0) break
+    batches++
     total += await sendDocumentsToMeilisearch(
       docs,
       index,
       config.meilisearch?.fieldsToIndex || ''
     )
+    logs.importProgress(total, batches)
 
-    if (docs.length) {
-      lastDocument = docs[docs.length - 1]
-    }
+    lastDocument = docs[docs.length - 1]
     lastBatchSize = docs.length
   }
 
@@ -117,4 +115,6 @@ async function sendDocumentsToMeilisearch(
   return document.length
 }
 
-void run()
+if (require.main === module) {
+  void run()
+}
